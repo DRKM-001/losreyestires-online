@@ -74,6 +74,7 @@ export async function POST(request: NextRequest) {
     ['Message', note],
     ['Language', str(body.lang, 4) === 'es' ? 'Spanish' : 'English'],
     ['Page', str(body.source, 120)],
+    ['Text messages', body.smsConsent === true ? 'Agreed to receive texts (checked the box on the form)' : phone ? 'Did not agree to texts' : ''],
   ];
   const filled = lines.filter(([, v]) => v);
 

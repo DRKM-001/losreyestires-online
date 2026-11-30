@@ -7,6 +7,7 @@ import { setDraft } from "./store";
 import { useQuoteLink } from "./useQuoteLink";
 import { quoteStrings } from "./strings";
 import { photoMessage, whatsappUrl, normalizeWheelSize, type Condition, type Lang, type Qty, type QuoteMode } from "./core";
+import { SmsConsent } from "@/components/brand/SmsConsent";
 
 export interface QuoteConfig {
   whatsapp: string;          // wa.me format, e.g. "16195641742"
@@ -66,6 +67,8 @@ export default function QuoteCard({ lang, config }: { lang: Lang; config: QuoteC
 
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  // Optional, never pre-checked (carrier SMS rules): sending works either way.
+  const [smsOk, setSmsOk] = useState(false);
   const [dState, setDState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const phoneOk = phone.replace(/\D/g, "").length >= 10;
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
@@ -77,7 +80,7 @@ export default function QuoteCard({ lang, config }: { lang: Lang; config: QuoteC
     try {
       const r = await fetch(config.directEndpoint, { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ mode, size: size || undefined, wheelSize: normalizeWheelSize(draft.wheelSize) || undefined, style: draft.style || undefined, qty: draft.qty, condition: draft.condition,
-          vehicle: draft.vehicle || undefined, name: draft.name || undefined, phone, email: email.trim() || undefined, message: custom ?? undefined, lang, source: location.pathname, direct: true }) });
+          vehicle: draft.vehicle || undefined, name: draft.name || undefined, phone, email: email.trim() || undefined, message: custom ?? undefined, lang, source: location.pathname, direct: true, smsConsent: smsOk }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && Array.isArray(j.delivered) && j.delivered.length > 0) { setDState("sent"); config.onEvent?.("quote_direct", { mode, size: size || "" }); }
       else setDState("error");
@@ -226,6 +229,9 @@ export default function QuoteCard({ lang, config }: { lang: Lang; config: QuoteC
               <div>
                 <label htmlFor="q-email" className={label}>{s.email}</label>
                 <input id="q-email" type="email" inputMode="email" autoComplete="email" className={field} placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+              </div>
+              <div className="sm:col-span-2">
+                <SmsConsent id="q-sms" lang={lang === "es" ? "es" : "en"} tone="dark" checked={smsOk} onChange={setSmsOk} />
               </div>
               <button type="button" onClick={sendDirect} disabled={!canSend || dState === "sending"}
                 className="sm:col-span-2 inline-flex w-full items-center justify-center gap-2 rounded-md bg-blaze-500 px-6 py-3.5 font-bold uppercase tracking-wide text-white shadow-blaze transition-colors hover:bg-blaze-600 disabled:opacity-40 disabled:shadow-none">

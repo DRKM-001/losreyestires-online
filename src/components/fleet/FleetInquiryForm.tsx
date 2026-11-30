@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { SmsConsent, smsLine } from '@/components/brand/SmsConsent';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -123,6 +124,7 @@ export function FleetInquiryForm() {
       sizes && `Tire sizes & quantities: ${sizes}`,
       PREFERENCE_LABELS[preference] && `Tire preference: ${PREFERENCE_LABELS[preference]}`,
       notes && `Timing / notes:\n${notes}`,
+      smsLine(formData),
       '—',
       'Submitter certified the information is accurate and that they are authorized to request this on behalf of the business.',
     ].filter(Boolean).join('\n').slice(0, 2000);
@@ -277,6 +279,7 @@ export function FleetInquiryForm() {
           <div className="space-y-2">
             <Label htmlFor="fleet-form-phone">Phone *</Label>
             <Input id="fleet-form-phone" name="phone" type="tel" autoComplete="tel" required maxLength={40} placeholder="(619) 555-1234" className="h-11 bg-white" />
+            <SmsConsent id="fleet-form-sms" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="fleet-form-email">Email *</Label>
