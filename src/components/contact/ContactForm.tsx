@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { SmsConsent, smsLine } from '@/components/brand/SmsConsent';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -33,7 +34,7 @@ export function ContactForm() {
           searchType: 'custom',
           vehicleInfo: null,
           sizeInfo: null,
-          additionalInfo: [subject && `Subject: ${subject}`, message].filter(Boolean).join('\n\n'),
+          additionalInfo: [subject && `Subject: ${subject}`, message, smsLine(formData)].filter(Boolean).join('\n\n'),
           timestamp: new Date().toISOString(),
         }),
       });
@@ -65,6 +66,7 @@ export function ContactForm() {
       <div className="space-y-2">
         <Label htmlFor="contact-form-phone">Phone *</Label>
         <Input id="contact-form-phone" name="phone" type="tel" autoComplete="tel" required placeholder="(619) 555-1234" className="h-11 bg-white" />
+        <SmsConsent id="contact-form-sms" />
       </div>
 
       <div className="space-y-2">
