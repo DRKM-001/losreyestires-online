@@ -44,10 +44,10 @@ export const siteConfig = {
     siteName: 'Los Reyes Tires',
     images: [
       {
-        url: '/losreyes_000.png',
+        url: '/og/home-og.jpg',
         width: 1200,
         height: 630,
-        alt: 'Los Reyes Tires - El Cajon, CA',
+        alt: 'Los Reyes Tires, El Cajon: tires, wheels and a real person to help',
       },
     ],
   },
@@ -55,7 +55,7 @@ export const siteConfig = {
     card: 'summary_large_image',
     title: 'Los Reyes Tires - Quality Tires & Expert Service',
     description: 'New and used tires, wheel inquiries, fleet tire service, and tire hauling in El Cajon, CA. Open 7 days. Call 619-440-6098.',
-    images: ['/losreyes_000.png'],
+    images: ['/og/home-og.jpg'],
     creator: '@losreyestires',
   },
   robots: {

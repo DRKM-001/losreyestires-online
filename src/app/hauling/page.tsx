@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     title: 'Licensed Tire Hauling Services - Los Reyes Tires',
     description: 'Professional tire scrap hauling and waste management in San Diego County. Fully licensed, insured, and eco-friendly.',
     type: 'website',
+    images: [{ url: '/og/home-og.jpg', width: 1200, height: 630, alt: 'Los Reyes Tires, El Cajon' }],
   },
 };
 
