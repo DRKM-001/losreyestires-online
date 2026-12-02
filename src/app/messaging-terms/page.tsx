@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Messaging Terms & Conditions',
-  description: 'Los Reyes Tires messaging terms and conditions for SMS and email marketing communications.',
+  description: 'Los Reyes Tires messaging terms and conditions for text messages about your quotes, purchases, payments and vehicle service.',
 };
 
 export default function MessagingTermsPage() {
@@ -30,7 +30,7 @@ export default function MessagingTermsPage() {
             When you opt-in to the service, we will send you a message to confirm your signup.
           </p>
           <p>
-            By opting into messages, you agree to receive recurring automated marketing and informational text messages from Los Reyes Tires. Automated messages may be sent using an automatic telephone dialing system to the mobile telephone number you provided when signing up or any other number that you designate.
+            By opting into messages, you agree to receive recurring automated text messages from Los Reyes Tires about your quotes, purchases, payments and vehicle service (customer care messages). Automated messages may be sent using an automatic telephone dialing system to the mobile telephone number you provided when signing up or any other number that you designate.
           </p>
           <p>
             Message frequency varies based on your interaction with Los Reyes Tires, up to 10 messages per month. Los Reyes Tires also reserves the right to change the short code or phone number or alphanumeric sender where messages are sent.
@@ -39,7 +39,7 @@ export default function MessagingTermsPage() {
             Your usual message and data rates may apply. If you have any questions about your text plan or data plan, it is best to contact your mobile provider. Your mobile provider is not liable for delayed or undelivered messages.
           </p>
           <p>
-            Your consent to receive marketing messages is not a condition of purchase.
+            Your consent to receive text messages is not a condition of purchase.
           </p>
           <p>
             No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.
