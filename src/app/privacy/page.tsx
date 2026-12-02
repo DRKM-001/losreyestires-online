@@ -84,7 +84,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-2xl font-semibold mt-8">Text Messages (SMS)</h2>
           <p>
             If you agree to receive text messages from Los Reyes Tires, we use your mobile number only to text you about your
-            quotes, purchases, payments, your vehicle, and occasional offers. Up to 10 messages per month. Message and data rates may
+            quotes, purchases, payments and your vehicle's service. Up to 10 messages per month. Message and data rates may
             apply. Reply STOP (or ALTO) at any time to opt out, or HELP (or AYUDA) for help. Agreeing to texts is not a condition
             of purchase.
           </p>

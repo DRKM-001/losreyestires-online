@@ -6,14 +6,14 @@ import Link from 'next/link';
 // matches the SMS campaign registered with Dialpad.
 const words = {
   en: {
-    agree: 'Optional: I agree to receive text messages from Los Reyes Tires about my quotes, purchases, payments, vehicle service and occasional offers.',
+    agree: 'Optional: I agree to receive text messages from Los Reyes Tires about my quotes, purchases, payments and vehicle service.',
     terms: 'Up to 10 messages per month. Message and data rates may apply. Reply STOP to opt out or HELP for help. Agreeing is not a condition of purchase. See our',
     privacy: 'Privacy Policy',
     and: 'and',
     messaging: 'Messaging Terms',
   },
   es: {
-    agree: 'Opcional: Acepto recibir mensajes de texto de Los Reyes Tires sobre mis cotizaciones, compras, pagos, servicio de mi vehículo y ofertas ocasionales.',
+    agree: 'Opcional: Acepto recibir mensajes de texto de Los Reyes Tires sobre mis cotizaciones, compras, pagos y el servicio de mi vehículo.',
     terms: 'Hasta 10 mensajes al mes. Pueden aplicar tarifas de mensajes y datos. Responda ALTO o STOP para cancelar, AYUDA o HELP para ayuda. Aceptar no es condición de compra. Vea nuestra',
     privacy: 'Política de Privacidad',
     and: 'y',
