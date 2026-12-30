@@ -15,8 +15,13 @@ export const metadata = generatePageMetadata({
 export const runtime = 'edge';
 export const dynamic = 'force-dynamic';
 
-const short = (s: string | null) => (s ?? '').match(/\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?/i)?.[0].replace(/\s/g, '') ?? s ?? '';
-const nameOf = (i: ShopStockItem) => [i.brand, i.model].filter(Boolean).join(' ') || i.part_number || 'Wheel';
+const short = (s: string | null) => (s ?? '').match(/\d{3}\s*\/\s*\d{2}\s*Z?R\s*\d{2}/i)?.[0].replace(/\s/g, '').toUpperCase() ?? (s ?? '').match(/\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?/i)?.[0].replace(/\s/g, '') ?? s ?? '';
+const isTire = (i: ShopStockItem) => i.kind === 'new_tire' || i.kind === 'used_tire';
+const nameOf = (i: ShopStockItem) => [i.brand, i.model].filter(Boolean).join(' ') || i.part_number || (isTire(i) ? 'Tire' : 'Wheel');
+const detailOf = (i: ShopStockItem) =>
+  isTire(i)
+    ? [i.load_speed, i.tire_type, i.kind === 'used_tire' ? (i.tread_32 != null ? `Used · ${i.tread_32}/32" tread` : 'Used') : 'New'].filter(Boolean).join(' · ')
+    : [i.bolt_patterns?.join(' / ') || (i.bolt_patterns && !i.bolt_patterns.length ? 'Undrilled' : null), i.offset, i.finish].filter(Boolean).join(' · ');
 const waText = (i: ShopStockItem) =>
   `Hi! I'm interested in the ${nameOf(i)} ${short(i.size)}${i.bolt_patterns?.length ? ` ${i.bolt_patterns.join('/')}` : ''}${i.part_number ? ` (part ${i.part_number})` : ''} you have in stock. Is it still available?`;
 
@@ -39,7 +44,7 @@ export default async function InStockPage({ searchParams }: { searchParams: Prom
   return (
     <main className="min-h-screen bg-sand-50">
       <PageHero chip="On our shelves" title={<>In stock at <span className="display-italic text-blaze-500">our shop</span></>}
-        lede="Wheels sitting in our El Cajon shop right now. These aren't sold online: call or text us to order. We'll mount and balance them same day, or arrange shipping for you.">
+        lede="Wheels and tires sitting in our El Cajon shop right now. These aren't sold online: call or text us to order. We'll mount and balance them same day, or arrange shipping for you.">
         <a href={site.phoneHref} className={heroBtn.primary}><Phone className="h-5 w-5" aria-hidden="true" /> Call {site.phone}</a>
         <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi! I saw your in-stock wheels on the website. Can you help me?')}`} className={heroBtn.wa}><MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp</a>
       </PageHero>
@@ -70,7 +75,7 @@ export default async function InStockPage({ searchParams }: { searchParams: Prom
                 <Link key={b} href={href('bolt', b)} className={chip(sp.bolt === b)}>{b}</Link>
               ))}
             </div>
-            <p className="text-sm text-stone-750/70">{items.length} {items.length === 1 ? 'wheel' : 'wheels'} · {items.reduce((n, i) => n + i.qty, 0)} in stock</p>
+            <p className="text-sm text-stone-750/70">{items.length} {items.length === 1 ? 'item' : 'items'} · {items.reduce((n, i) => n + i.qty, 0)} in stock</p>
           </div>
         ) : null}
 
@@ -79,14 +84,14 @@ export default async function InStockPage({ searchParams }: { searchParams: Prom
             {items.map((i) => (
               <article key={i.id} className="flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white shadow-card">
                 <div className="relative aspect-[4/3] bg-sand-100">
-                  <ProductImage src={stockImage(i.image)} alt={nameOf(i)} kind="wheel" className="h-full w-full object-contain p-6" />
+                  <ProductImage src={stockImage(i.image)} alt={nameOf(i)} kind={isTire(i) ? 'tire' : 'wheel'} className="h-full w-full object-contain p-6" />
                   <span className="absolute left-3 top-3 clip-slash bg-stone-850 px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-sand-50">In our shop</span>
                   <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-stone-850 shadow">{i.qty} in stock</span>
                 </div>
                 <div className="flex flex-1 flex-col gap-1 p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-stone-750/60">{i.brand ?? 'Wheel'}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-stone-750/60">{i.brand ?? (isTire(i) ? 'Tire' : 'Wheel')}</p>
                   <h2 className="font-display text-xl font-bold uppercase leading-tight text-stone-850">{i.model ?? nameOf(i)} <span className="text-blaze-600">{short(i.size)}</span></h2>
-                  <p className="text-sm text-stone-750">{[i.bolt_patterns?.join(' / ') || (i.bolt_patterns && !i.bolt_patterns.length ? 'Undrilled' : null), i.offset, i.finish].filter(Boolean).join(' · ')}</p>
+                  <p className="text-sm text-stone-750">{detailOf(i)}</p>
                   {i.part_number ? <p className="font-mono text-xs text-stone-750/60">{i.part_number}</p> : null}
                   <div className="mt-auto flex items-baseline gap-2 pt-3">
                     <span className="font-display text-2xl font-bold text-stone-850">{i.price_cents != null ? money(i.price_cents) : 'Call for price'}</span>

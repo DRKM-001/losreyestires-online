@@ -173,6 +173,7 @@ export type ShopStockItem = {
   id: string; kind: string; brand: string | null; model: string | null; part_number: string | null;
   size: string | null; rim: number | null; bolt_patterns: string[] | null; offset: string | null; bore: string | null; finish: string | null;
   qty: number; price_cents: number | null; msrp_cents: number | null; image: string | null;
+  load_speed?: string | null; tire_type?: string | null; tread_32?: number | null;
 };
 
 /** Shop photos are stored full size; ask the storage resizer for a card-sized copy. */
