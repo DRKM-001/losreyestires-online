@@ -167,3 +167,24 @@ export function brandGroup(b: BrandRow): 'wheel' | 'tire' | 'lift' | 'accessory'
   if (b.tire > 0 && b.tire >= b.accessory) return 'tire';
   return 'accessory';
 }
+
+/** On the shop's own shelves: listed as "call to order" (no checkout; the shop arranges shipping). */
+export type ShopStockItem = {
+  id: string; kind: string; brand: string | null; model: string | null; part_number: string | null;
+  size: string | null; rim: number | null; bolt_patterns: string[] | null; offset: string | null; bore: string | null; finish: string | null;
+  qty: number; price_cents: number | null; msrp_cents: number | null; image: string | null;
+};
+
+/** Shop photos are stored full size; ask the storage resizer for a card-sized copy. */
+export const stockImage = (url: string | null, width = 600) =>
+  url && url.includes('/storage/v1/object/public/') ? `${url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/')}?width=${width}&resize=contain&quality=75` : url;
+
+export async function listStock(): Promise<ShopStockItem[]> {
+  try {
+    const r = await fetch(`${site.storeApi}/stock`);
+    return r.ok ? (((await r.json()) as { items: ShopStockItem[] }).items ?? []) : [];
+  } catch (e) {
+    console.error('store api: stock', String(e));
+    return [];
+  }
+}

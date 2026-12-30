@@ -1,3 +1,4 @@
+import { InStockBanner } from '@/components/shop/InStockBanner';
 import { PageHero } from '@/components/layout/PageHero';
 import { Catalog } from '@/components/shop/Catalog';
 import { generatePageMetadata } from '@/lib/metadata';
@@ -19,6 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   return (
     <main className="min-h-screen bg-sand-50">
       <PageHero chip="Free shipping" title={<>Shop <span className="display-italic text-blaze-500">{dept.title}</span></>} lede={dept.blurb} />
+      <InStockBanner />
       <Catalog dept={dept} sp={await searchParams} />
     </main>
   );

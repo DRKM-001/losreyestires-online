@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ArrowRight, Search } from 'lucide-react';
+import { InStockBanner } from '@/components/shop/InStockBanner';
 import { PageHero } from '@/components/layout/PageHero';
 import { ProductImage } from '@/components/shop/ProductImage';
 import { generatePageMetadata } from '@/lib/metadata';
@@ -35,6 +36,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         </form>
       </PageHero>
 
+      <InStockBanner />
       <section className="container-x py-10 sm:py-14">
         <div className="grid gap-5 md:grid-cols-3">
           {DEPARTMENTS.map((d) => {
