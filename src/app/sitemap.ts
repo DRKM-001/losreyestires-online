@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/financing',
     '/tires',
     '/shop',
+    '/shop/in-stock',
     '/shop/wheels',
     '/shop/tires',
     '/shop/accessories',
